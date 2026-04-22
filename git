@@ -1,0 +1,117 @@
+# ================================
+# EXPERIMENT 1: Git Basics
+# ================================
+mkdir Git_Lab_Experiment1
+cd Git_Lab_Experiment1
+
+git init
+
+git config --global user.name "YourName"
+git config --global user.email "your_email@example.com"
+
+echo "This is my first Git experiment" > README.txt
+
+git status
+git add README.txt
+git commit -m "Initial commit"
+
+echo "Git tracks file changes" >> README.txt
+git add README.txt
+git commit -m "Updated README file"
+
+git log
+
+
+# ================================
+# EXPERIMENT 2: Branching & Merge
+# ================================
+cd ..
+mkdir Git_Lab_Experiment2
+cd Git_Lab_Experiment2
+
+git init
+
+echo "Main file" > file.txt
+git add .
+git commit -m "Initial commit"
+
+git branch feature-branch
+git checkout feature-branch
+
+echo "Feature work" >> file.txt
+git add .
+git commit -m "Added feature"
+
+git checkout main
+
+echo "Main update" >> file.txt
+git add .
+git commit -m "Updated main"
+
+git merge feature-branch
+
+# If conflict occurs → manually edit file, then:
+git add .
+git commit -m "Resolved conflict"
+
+git log --oneline
+git branch -d feature-branch
+
+
+# ================================
+# EXPERIMENT 3: GitHub Push & Clone
+# ================================
+cd ..
+git clone https://github.com/YourUsername/repo-name.git
+cd repo-name
+
+echo "print('Hello World')" > main.py
+git add main.py
+git commit -m "Add main.py file"
+
+git push -u origin main
+
+git fetch origin
+git log origin/main
+git pull origin main
+
+
+# ================================
+# EXPERIMENT 4: Pull Requests
+# ================================
+git checkout -b feature-1
+
+echo "Feature branch change" >> main.py
+touch feature.txt
+echo "New feature file" > feature.txt
+
+git add .
+git commit -m "Changes in feature branch"
+
+git push origin feature-1
+
+# (Go to GitHub → Create Pull Request → Merge)
+
+git checkout main
+git pull origin main
+
+git branch -d feature-1
+git push origin --delete feature-1
+
+
+# ================================
+# EXPERIMENT 5: Tagging & Releases
+# ================================
+git pull origin main
+
+git tag v1.0
+git tag -a v1.1 -m "Version 1.1"
+
+git tag
+git show v1.0
+
+git push origin v1.0
+git push --tags
+
+git tag -d v1.0
+git push origin -d v1.0
